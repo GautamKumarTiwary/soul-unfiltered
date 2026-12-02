@@ -25,7 +25,7 @@ export function WelcomeScreen() {
       await joinCommunity(trimmed);
     } catch (err) {
       if (!err?.response) {
-        setError('Cannot connect to the chat server (port 5000). Make sure the backend and MongoDB are running.');
+        setError('Cannot connect to the chat server. If the server was sleeping, wait a moment and try again.');
       } else {
         setError(err.response?.data?.error || err.message || 'Unable to join right now.');
       }

@@ -3,7 +3,7 @@ import { API_URL } from '../utils/constants';
 
 export const api = axios.create({
   baseURL: API_URL,
-  timeout: 20000,
+  timeout: 45000,
 });
 
 export async function validateDisplayName(displayName) {
