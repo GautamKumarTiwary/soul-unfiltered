@@ -62,10 +62,11 @@ export async function createPersistedMessage({ visitorId, senderName, text, medi
       err.statusCode = 400;
       throw err;
     }
+    const allowedStorage = new Set(['cloudinary', 'local', 'mongodb']);
     cleanMedia = {
       url: String(media.url),
       publicId: String(media.publicId || ''),
-      storage: media.storage === 'local' ? 'local' : 'cloudinary',
+      storage: allowedStorage.has(media.storage) ? media.storage : 'mongodb',
       resourceType: media.resourceType,
       format: String(media.format || ''),
       width: typeof media.width === 'number' ? media.width : null,

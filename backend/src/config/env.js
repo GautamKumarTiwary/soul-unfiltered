@@ -12,7 +12,7 @@ export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/soul_unfiltered',
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
-  storageDriver: (process.env.STORAGE_DRIVER || 'cloudinary').toLowerCase(),
+  storageDriver: (process.env.STORAGE_DRIVER || 'mongodb').trim().toLowerCase(),
   cloudinary: {
     cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
     apiKey: process.env.CLOUDINARY_API_KEY || '',

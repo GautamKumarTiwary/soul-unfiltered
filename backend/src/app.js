@@ -34,7 +34,12 @@ export function createApp() {
   );
 
   app.use(express.json({ limit: '64kb' }));
-  app.use('/api', apiLimiter);
+  app.use('/api', (req, res, next) => {
+    if (req.method === 'GET' && req.path.startsWith('/media/file/')) {
+      return next();
+    }
+    return apiLimiter(req, res, next);
+  });
 
   if (env.storageDriver === 'local') {
     app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
